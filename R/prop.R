@@ -33,9 +33,10 @@
 #' To pass a linear titer directly, set `threshold.log.trans = FALSE`
 #' (e.g. `prop(titer, threshold = 40, threshold.log.trans = FALSE)`).
 #'
-#' Note: `width()` uses a related-but-different convention. For
-#' `width(threshold = N)` to count the same titers as `prop(threshold = N)`,
-#' pass `adjust = -1` to `width()`. See `?width` for the full table.
+#' Note: `width()` uses the same convention by default (`adjust = 0`).
+#' If you pass an explicit `adjust` to `width()`, its effective cutoff
+#' shifts by `adjust` log units relative to the value above — see `?width`
+#' for the full table.
 #'
 #' @examples
 #' titer <- c(3, 5, 6, 4, 2)

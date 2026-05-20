@@ -45,27 +45,23 @@
 #' | `"Prop3"` | titer >= 80 |
 #'
 #' `"Width<N>"` calls `width_data(threshold = N, threshold_trans = TRUE)`.
-#' `width()` internally shifts `log_titer` by `adjust` and adds 1 to the
-#' threshold (`z = threshold + 1`) before comparing, so its effective
-#' cutoff depends on the `adjust` argument:
+#' `width()` shifts `log_titer` by `adjust` before comparing against
+#' `threshold`, so its effective cutoff depends on `adjust`:
 #'
 #' | `required_metrics` | `adjust = 0` (or default) | `adjust = -2` |
 #' |---|---|---|
-#' | `"Width2"` | titer >= 80 | titer >= 20 |
-#' | `"Width4"` | titer >= 320 | titer >= 80 |
-#' | `"Width5"` | titer >= 640 | titer >= 160 |
+#' | `"Width2"` | titer >= 40 | titer >= 10 |
+#' | `"Width4"` | titer >= 160 | titer >= 40 |
+#' | `"Width5"` | titer >= 320 | titer >= 80 |
 #'
-#' General rule: `"Width<N>"` checks `linear titer >= adj * base^(N + 1 + adjust)`.
-#' So if you want `"Width<N>"` to match `"Prop<N>"` numerically, use
-#' `adjust = -1`. The defaults are deliberately *not* aligned because the
-#' shift is what gives `width()` its breadth-relative-to-the-floor
-#' interpretation.
+#' General rule: `"Width<N>"` checks `linear titer >= adj * base^(N + adjust)`.
+#' With `adjust = 0` (or default), `"Width<N>"` and `"Prop<N>"` use the
+#' same cutoff. With `adjust = -2`, `"Width<N>"` measures breadth above the
+#' linear titer `adj * base^(N - 2)` — e.g. `"Width2"` measures the breadth
+#' of titers >= 10.
 #'
 #' `col_names` is just a labeller for the output columns — it has no effect
-#' on the math. Make sure your labels match the cutoffs above so you don't
-#' confuse yourself later (e.g. with `adjust = -2`, `"Width2"` measures
-#' the breadth of titers >= 20, so a column label like `"width_20"` is
-#' more accurate than `"width_10"`).
+#' on the math.
 #'
 #' @examples
 #' \donttest{

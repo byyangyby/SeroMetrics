@@ -11,7 +11,7 @@
 #'        TRUE = log transformed, FALSE = not log transformed
 #' @param base log base used to calculate the log transformed value, default is 2
 #' @param adj dividing factor before taking log transformation, default is 10
-#' @param adjust how to adjust titers, default is the minimum of titers
+#' @param adjust how to adjust titers, default is min(min(log_titer), 0)
 #'
 #' @return width
 #'
@@ -22,26 +22,24 @@
 #' threshold, the crossing location is found by linear interpolation between
 #' the two `distance.weight` values.
 #'
-#' **Effective threshold.** Internally `log_titer` is shifted by `adjust`
-#' (`log_titer - adjust`) and the threshold is incremented by 1
-#' (`z = threshold + 1`) before the comparison. With `threshold_trans = TRUE`,
-#' the cutoff that gets counted as "covered" is therefore:
+#' **Effective threshold.** With `threshold_trans = TRUE`, `log_titer` is
+#' shifted by `adjust` (`log_titer - adjust`) before being compared against
+#' `threshold`. The linear-titer cutoff is therefore:
 #'
-#' \deqn{linear\ titer \geq adj \times base^{(threshold + 1 + adjust)}}
+#' \deqn{linear\ titer \geq adj \times base^{(threshold + adjust)}}
 #'
 #' For the package defaults (`adj = 10`, `base = 2`):
 #'
 #' | `threshold` | `adjust = 0` | `adjust = -1` | `adjust = -2` |
 #' |---|---|---|---|
-#' | 0 | titer >= 20  | titer >= 10 | titer >= 5  |
-#' | 2 | titer >= 80  | titer >= 40 | titer >= 20 |
-#' | 4 | titer >= 320 | titer >= 160 | titer >= 80 |
+#' | 0 | titer >= 10  | titer >= 5  | titer >= 2.5 |
+#' | 2 | titer >= 40  | titer >= 20 | titer >= 10  |
+#' | 4 | titer >= 160 | titer >= 80 | titer >= 40  |
+#' | 5 | titer >= 320 | titer >= 160 | titer >= 80 |
 #'
-#' The shift makes the cutoff *relative* to the participant's minimum titer
-#' when `adjust` is left at its default. Pass an explicit `adjust` to align
-#' the cutoff with a fixed linear titer across participants
-#' (e.g. `adjust = -1` makes `width(threshold = N)` and `prop(threshold = N)`
-#' match numerically).
+#' Numeric example: with `adjust = -2`, `threshold = 2` measures the
+#' breadth of titers >= 10 (the linear value `10 * 2^(2 + (-2)) = 10`). This
+#' matches the convention of `prop()` when `adjust = 0`.
 #'
 #' @examples
 #' titer <- c(3, 5, 6, 4, 2)
@@ -63,15 +61,13 @@ width = function(titer, distance.weight, threshold = 2, threshold_trans = TRUE, 
     z = log(threshold/adj, base)
   }
 
-  if(is.null(adjust)){
-    adjust = min(log_titer)
+  if (is.null(adjust)) {
+    adjust <- min(min(log_titer), 0)
   }
 
   len <- length(distance.weight)
 
   log_titer = log_titer - adjust
-
-  z = z + 1
 
   y.1 <- log_titer[1:(len-1)]
   y.2 <- log_titer[2:len]
