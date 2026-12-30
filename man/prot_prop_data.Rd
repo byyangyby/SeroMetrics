@@ -27,7 +27,7 @@ prot_prop_data(
 
 \item{group_col}{a vector identifying the sample group, default is NULL}
 
-\item{min.y}{the smallest titer value(s), default is the minimum value in the titer vector(calculated later, temporarily being NULL in the formula)}
+\item{min.y}{Starting titre level for \code{prot_prop} on the log(titre / adj, base) scale. NULL uses the level corresponding to raw titre 10.}
 
 \item{weight}{a parameter passed to the `prot_prop` function}
 

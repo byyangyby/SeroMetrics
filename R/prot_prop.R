@@ -2,7 +2,10 @@
 #' Calculate the proportion of titers weighted by protection levels
 #'
 #' @param titer a vector of titer values
-#' @param min_titer the smallest titer value(s), default is the minimum value in the titer vector
+#' @param min_titer starting titre level on the log(titre / adj, base) scale.
+#'        If NULL, defaults to the level corresponding to a raw titre of 10:
+#'        `log(10 / adj, base)`, or 0 with the default `base = 2, adj = 10`.
+#'        Supply an explicit value on the transformed scale to override it.
 #' @param weight a vector of protection weights indexed by integer log-titer levels (lowest to highest).
 #'        Default is `c(0.00, 0.05, 0.10, 0.30, 0.60, 0.75, 0.85, 0.90, 0.95, 0.99)`,
 #'        taken from Hoa et al. (2022) — see Details.
@@ -55,7 +58,7 @@ prot_prop = function(titer, min_titer = NULL, weight = c(0.00,0.05,0.10,0.30,0.6
   }
 
   if (is.null(min_titer)) {
-    min_titer <- floor(min(log_titer, na.rm = TRUE))
+    min_titer <- log(10 / adj, base)
   }
 
   len = length(weight)

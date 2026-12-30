@@ -17,7 +17,7 @@ prot_prop(
 \arguments{
 \item{titer}{a vector of titer values}
 
-\item{min_titer}{the smallest titer value(s), default is the minimum value in the titer vector}
+\item{min_titer}{Starting titre level on the log(titre / adj, base) scale. If NULL, defaults to the level corresponding to a raw titre of 10: \code{log(10 / adj, base)}, or 0 with the default base and adj. An explicit value is on the transformed scale.}
 
 \item{weight}{a vector of weight values according to titer values, default is c(0.00,0.05,0.10,0.30,0.60,0.75,0.85,0.90,0.95,0.99).}
 

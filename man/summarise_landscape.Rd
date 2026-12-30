@@ -36,7 +36,7 @@ summarise_landscape(
 
 \item{group_col}{a vector identifying the sample group, default is NULL}
 
-\item{min.y}{the smallest titer value(s), default is the minimum value in the titer vector(calculated later, temporarily being NULL in the formula)}
+\item{min.y}{Starting titre level for \code{Prot_prop} on the log(titre / adj, base) scale. NULL uses the level corresponding to raw titre 10.}
 
 \item{weight}{a vector of weight values according to titer values, default is c(0.00,0.05,0.10,0.30,0.60,0.75,0.85,0.90,0.95,0.99)}
 
